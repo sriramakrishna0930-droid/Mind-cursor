@@ -1,0 +1,32 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/index.py",
+      "use": "@vercel/python"
+    },
+    {
+      "src": "frontend/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    { "src": "/api/(.*)",        "dest": "api/index.py" },
+    { "src": "/assets/(.*)",     "dest": "frontend/assets/$1" },
+    { "src": "/favicon.ico",     "dest": "frontend/favicon.ico" },
+    { "src": "/screening.html",  "dest": "frontend/screening.html" },
+    { "src": "/screening",       "dest": "frontend/screening.html" },
+    { "src": "/signin.html",     "dest": "frontend/signin.html" },
+    { "src": "/signin",          "dest": "frontend/signin.html" },
+    { "src": "/signup.html",     "dest": "frontend/signup.html" },
+    { "src": "/signup",          "dest": "frontend/signup.html" },
+    { "src": "/about.html",      "dest": "frontend/about.html" },
+    { "src": "/about",           "dest": "frontend/about.html" },
+    { "src": "/admin.html",      "dest": "frontend/admin.html" },
+    { "src": "/admin",           "dest": "frontend/admin.html" },
+    { "src": "/admin-login.html","dest": "frontend/admin-login.html" },
+    { "src": "/admin-login",     "dest": "frontend/admin-login.html" },
+    { "src": "/index.html",      "dest": "frontend/index.html" },
+    { "src": "/",                "dest": "frontend/index.html" }
+  ]
+}
