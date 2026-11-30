@@ -58,12 +58,10 @@ CORS(app, resources={r"/api/*": {"origins": "*"}})
 # PostgreSQL only — no SQLite. Set DATABASE_URL (Render / Neon)
 # or POSTGRES_URL (Vercel) in the environment.
 def _require_db_url():
-    if not DATABASE_URL:
-        raise RuntimeError(
-            "DATABASE_URL is not set. Create a Postgres database and set "
-            "DATABASE_URL (or POSTGRES_URL). SQLite was removed."
-        )
-    return DATABASE_URL
+    url = os.environ.get("DATABASE_URL") or os.environ.get("POSTGRES_URL")
+    if not url:
+        raise RuntimeError("Database connection is not configured.")
+    return url
 
 
 class _DB:
