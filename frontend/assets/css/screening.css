@@ -26,9 +26,9 @@ button{font-family:"Space Mono",monospace;}
 .hd a{color:var(--ink);text-decoration:none;}
 .hd .sq{display:inline-block;width:10px;height:10px;background:var(--red);margin-left:10px;}
 
-.edge{position:fixed;top:50%;z-index:60;font-size:10px;letter-spacing:.25em;color:var(--mut);white-space:nowrap;}
+.edge{position:fixed;top:50%;z-index:60;font-size:10px;letter-spacing:.25em;color:#111;white-space:nowrap;}
 .edge.r{right:14px;transform:translateY(-50%) rotate(90deg);transform-origin:center;}
-.edge b{color:var(--ink);font-weight:400;}
+.edge b{color:#000;font-weight:700;}
 
 .stage{position:fixed;inset:0;z-index:10;}
 .screen{position:absolute;inset:0;padding:48px 40px 48px;overflow-y:auto;}
