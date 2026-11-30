@@ -46,8 +46,8 @@ DATABASE_URL = os.environ.get("DATABASE_URL") or os.environ.get("POSTGRES_URL") 
 if DATABASE_URL.startswith("postgres://"):
     DATABASE_URL = "postgresql://" + DATABASE_URL[len("postgres://"):]
 
-ADMIN_EMAIL    = os.environ.get("ADMIN_EMAIL", "mindcursor.admin@gmail.com")
-ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "Admin@Mind2026!")  # change in production via env
+ADMIN_EMAIL    = os.environ.get("ADMIN_EMAIL", "srkraju009@gmail.com")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "*Srk123#")  # change in production via env
 PW_PEPPER      = os.environ.get("PW_PEPPER", "mindcursor$")   # must match the client-side pepper
 
 app = Flask(__name__, static_folder=None)
