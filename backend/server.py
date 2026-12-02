@@ -145,18 +145,12 @@ def init_db():
         cur.execute("SELECT id FROM users WHERE email = %s", (ADMIN_EMAIL,))
         existing = cur.fetchone()
         if not existing:
-                   cur.execute(
-            """
-            INSERT INTO users (name, email, pw_hash, is_admin)
-            VALUES (%s, %s, %s, 1)
-            ON CONFLICT (email) DO UPDATE
-            SET pw_hash = EXCLUDED.pw_hash,
-                is_admin = 1
-            """,
-            ("Admin", ADMIN_EMAIL, _hash_pw(ADMIN_PASSWORD)),
-        )
-        conn.commit()
-        print(f"[init] Admin account created or updated: {ADMIN_EMAIL}")
+            cur.execute(
+                "INSERT INTO users (name, email, pw_hash, is_admin) VALUES (%s,%s,%s,1)",
+                ("Admin", ADMIN_EMAIL, _hash_pw(ADMIN_PASSWORD)),
+            )
+            conn.commit()
+            print(f"[init] Admin account created: {ADMIN_EMAIL}")
     finally:
         conn.close()
 
